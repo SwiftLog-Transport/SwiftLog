@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datenschutz – SwiftLog Express Logistik</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a3aff;
+    --orange: #ff5c1a;
+    --dark: #101828;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --bg: #f5f2ec;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(245,242,236,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 3rem;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--dark);
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: var(--blue); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: .06em; }
+  .nav-back {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .88rem; font-weight: 600; color: var(--muted);
+    text-decoration: none; transition: color .2s;
+  }
+  .nav-back:hover { color: var(--blue); }
+
+  /* HERO STRIP */
+  .hero-strip {
+    background: var(--dark);
+    padding: 64px 3rem 56px;
+    position: relative; overflow: hidden;
+  }
+  .hero-strip::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(26,58,255,.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 90% 80%, rgba(255,92,26,.10) 0%, transparent 50%);
+  }
+  .hero-strip-inner {
+    max-width: 900px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .hero-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(26,58,255,.2); color: #7da8ff;
+    border: 1px solid rgba(26,58,255,.3);
+    border-radius: 50px; padding: 5px 14px;
+    font-size: .75rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    letter-spacing: .04em; color: #fff;
+    line-height: 1; margin-bottom: 16px;
+  }
+  .hero-title span { color: var(--orange); }
+  .hero-sub {
+    font-size: .95rem; color: rgba(255,255,255,.55);
+    max-width: 520px; line-height: 1.7;
+  }
+
+  /* TOC sidebar + content layout */
+  .page-layout {
+    max-width: 900px; margin: 0 auto;
+    padding: 48px 3rem 80px;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* Table of contents */
+  .toc {
+    position: sticky; top: 88px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(16,24,40,.04);
+  }
+  .toc-title {
+    font-size: .7rem; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 12px;
+  }
+  .toc a {
+    display: flex; align-items: center; gap: 8px;
+    font-size: .8rem; font-weight: 500;
+    color: var(--muted); text-decoration: none;
+    padding: 6px 8px; border-radius: 8px;
+    transition: background .15s, color .15s;
+    line-height: 1.4;
+  }
+  .toc a:hover { background: rgba(26,58,255,.07); color: var(--blue); }
+  .toc a .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: .85rem; color: var(--orange);
+    min-width: 16px;
+  }
+
+  /* Intro card */
+  .intro-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 36px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 24px rgba(16,24,40,.05);
+  }
+  .intro-card p {
+    font-size: .92rem; color: #4b5563; line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+  .contact-item label {
+    display: block; font-size: .7rem; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 4px;
+  }
+  .contact-item p { font-size: .88rem; color: var(--dark); }
+  .contact-item a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  .contact-item a:hover { text-decoration: underline; }
+
+  /* Section blocks */
+  .section-block {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .section-block:hover {
+    border-color: rgba(26,58,255,.2);
+    box-shadow: 0 4px 20px rgba(26,58,255,.07);
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(90deg, rgba(26,58,255,.03) 0%, transparent 60%);
+  }
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; color: var(--orange);
+    line-height: 1; min-width: 32px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.25rem; letter-spacing: .05em; color: var(--dark);
+  }
+  .section-icon {
+    margin-left: auto;
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-icon.blue { background: rgba(26,58,255,.1); }
+  .section-icon.orange { background: rgba(255,92,26,.1); }
+  .section-icon.green { background: rgba(16,185,129,.1); }
+  .section-icon.purple { background: rgba(139,92,246,.1); }
+  .section-body {
+    padding: 24px 28px;
+    font-size: .9rem; color: #4b5563; line-height: 1.8;
+  }
+  .section-body p + p { margin-top: 12px; }
+  .section-body a { color: var(--blue); font-weight: 600; text-decoration: none; }
+  .section-body a:hover { text-decoration: underline; }
+
+  /* List items */
+  .section-body ul {
+    margin: 12px 0; padding-left: 0;
+    list-style: none; display: flex; flex-direction: column; gap: 6px;
+  }
+  .section-body ul li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: .88rem;
+  }
+  .section-body ul li::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--orange); flex-shrink: 0; margin-top: 7px;
+  }
+
+  /* Rights table */
+  .rights-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-top: 12px;
+  }
+  .right-chip {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(26,58,255,.05);
+    border: 1px solid rgba(26,58,255,.1);
+    border-radius: 10px; padding: 10px 14px;
+    font-size: .82rem; font-weight: 600; color: var(--dark);
+  }
+  .right-chip svg { flex-shrink: 0; }
+  .right-chip span { color: var(--muted); font-weight: 400; font-size: .75rem; display: block; }
+
+  /* Contact box */
+  .contact-box {
+    margin-top: 16px;
+    background: linear-gradient(135deg, rgba(26,58,255,.06), rgba(255,92,26,.04));
+    border: 1px solid rgba(26,58,255,.15);
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex; align-items: center; gap: 14px;
+    font-size: .88rem;
+  }
+  .contact-box a { color: var(--blue); font-weight: 700; text-decoration: none; }
+  .contact-box a:hover { text-decoration: underline; }
+
+  /* Footer */
+  footer {
+    background: var(--dark);
+    text-align: center;
+    padding: 28px;
+    font-size: .8rem;
+    color: rgba(255,255,255,.35);
+  }
+  footer a { color: rgba(255,255,255,.5); text-decoration: none; }
+  footer a:hover { color: #fff; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .5s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 720px) {
+    nav { padding: 0 1.2rem; }
+    .hero-strip { padding: 48px 1.2rem 40px; }
+    .page-layout { grid-template-columns: 1fr; padding: 28px 1.2rem 60px; gap: 24px; }
+    .toc { position: static; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .rights-grid { grid-template-columns: 1fr; }
+    .section-header { padding: 20px 20px 16px; }
+    .section-body { padding: 20px; }
+    .intro-card { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="data:image/png;base64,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" alt="SwiftLog Logo" style="width:38px;height:38px;display:block;">
+    <span class="nav-logo-text">SwiftLog</span>
+  </a>
+  <a href="index.html" class="nav-back">
+    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    Zurück zur Website
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="hero-strip">
+  <div class="hero-strip-inner">
+    <div class="hero-label">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="5"/></svg>
+      Rechtliches
+    </div>
+    <h1 class="hero-title">Daten<span>schutz</span></h1>
+    <p class="hero-sub">Der Schutz Ihrer Daten ist uns ein zentrales Anliegen. Alle Informationen zur Erhebung und Nutzung personenbezogener Daten.</p>
+  </div>
+</div>
+
+<!-- PAGE LAYOUT -->
+<div class="page-layout">
+
+  <!-- TOC -->
+  <aside class="toc reveal">
+    <div class="toc-title">Inhalt</div>
+    <a href="#intro"><span class="num">–</span> Einleitung</a>
+    <a href="#s1"><span class="num">1</span> Allgemeines</a>
+    <a href="#s2"><span class="num">2</span> Personenbezogene Daten</a>
+    <a href="#s3"><span class="num">3</span> Cookies</a>
+    <a href="#s4"><span class="num">4</span> Ihre Rechte</a>
+    <a href="#s5"><span class="num">5</span> Widerruf</a>
+    <a href="#s6"><span class="num">6</span> Änderungen</a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div>
+
+    <!-- Intro -->
+    <div class="intro-card reveal" id="intro">
+      <p>Diese Datenschutzerklärung informiert Sie über die Art, den Umfang und Zwecke der Erhebung und Verwendung personenbezogener Daten durch die SwiftLog UG (haftungsbeschränkt). Ihre personenbezogenen Daten werden im Rahmen der gesetzlichen Vorschriften geschützt.</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <label>Unternehmen</label>
+          <p>SwiftLog UG (haftungsbeschränkt)</p>
+        </div>
+        <div class="contact-item">
+          <label>Geschäftsführer</label>
+          <p>Mohammad Alyounes</p>
+        </div>
+        <div class="contact-item">
+          <label>Anschrift</label>
+          <p>Homburger Landstraße 725<br>60437 Frankfurt am Main</p>
+        </div>
+        <div class="contact-item">
+          <label>Registernummer</label>
+          <p>HRB 142786</p>
+        </div>
+        <div class="contact-item">
+          <label>Telefon</label>
+          <p><a href="tel:+4915228465229">+49 (0)1522 8465229</a></p>
+        </div>
+        <div class="contact-item">
+          <label>E-Mail</label>
+          <p><a href="mailto:info@swiftlog-transport.de">info@swiftlog-transport.de</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. Allgemeines -->
+    <div class="section-block reveal" id="s1">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <div class="section-title">Allgemeines</div>
+        <div class="section-icon blue">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a3aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>Diensteanbieter und verantwortliche Stelle im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die SwiftLog UG (haftungsbeschränkt), vertreten durch den Geschäftsführer Mohammad Alyounes.</p>
+        <p>Die Nutzung unserer Website ist grundsätzlich ohne Angabe personenbezogener Daten möglich. Es werden keine Software- oder Hardwaretechniken eingesetzt, um E-Mail-Adressen oder andere personenbezogene Daten ohne Einwilligung des Nutzers zu erfassen.</p>
+      </div>
+    </div>
+
+    <!-- 2. Personenbezogene Daten -->
+    <div class="section-block reveal" id="s2">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <div class="section-title">Umgang mit personenbezogenen Daten</div>
+        <div class="section-icon orange">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff5c1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>Personenbezogene Daten sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen. Wir erheben, verarbeiten und nutzen diese ausschließlich im Rahmen der gesetzlichen Bestimmungen der DSGVO, des BDSG sowie des TTDSG.</p>
+
+        <p><strong>Verarbeitung im Rahmen der Kontaktaufnahme</strong></p>
+        <p>Wenn Sie uns per E-Mail oder über ein Kontaktformular kontaktieren, verarbeiten wir Ihre Angaben (z. B. Name, E-Mail-Adresse, Telefonnummer) zur Bearbeitung Ihrer Anfrage. Diese Daten werden ohne Ihre Einwilligung nicht an Dritte weitergegeben und nach Abschluss der Bearbeitung gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+
+        <p><strong>Server-Logfiles</strong></p>
+        <p>Bei jedem Aufruf unserer Website werden automatisch Informationen vom Browser an den Server übermittelt:</p>
+        <ul>
+          <li>Datum und Uhrzeit des Zugriffs</li>
+          <li>Name der aufgerufenen Seite</li>
+          <li>Übertragene Datenmenge</li>
+          <li>Browsertyp und -version</li>
+          <li>Betriebssystem</li>
+          <li>IP-Adresse (gekürzt)</li>
+        </ul>
+        <p>Diese Daten sind nicht bestimmten Personen zuordenbar und dienen ausschließlich der Gewährleistung eines störungsfreien Betriebs.</p>
+
+        <p><strong>Datensicherheit</strong></p>
+        <p>Wir treffen technische und organisatorische Sicherheitsmaßnahmen, um Ihre Daten gegen unbefugten Zugriff, Verlust oder Manipulation zu schützen. Eine Weitergabe an Dritte erfolgt nur bei Vertragserfüllung, gesetzlicher Verpflichtung oder ausdrücklicher Einwilligung.</p>
+      </div>
+    </div>
+
+    <!-- 3. Cookies -->
+    <div class="section-block reveal" id="s3">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <div class="section-title">Verwendung von Cookies</div>
+        <div class="section-icon green">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="8" cy="9" r="1" fill="#10b981" stroke="none"/><circle cx="16" cy="9" r="1" fill="#10b981" stroke="none"/><circle cx="9" cy="15" r="1" fill="#10b981" stroke="none"/><circle cx="15" cy="14" r="1" fill="#10b981" stroke="none"/></svg>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>Unsere Website verwendet Cookies, um die Nutzung komfortabler und sicherer zu gestalten. Cookies sind kleine Textdateien, die Ihr Browser auf Ihrem Endgerät speichert. Sie enthalten keine personenbezogenen Daten und richten keinen Schaden an.</p>
+        <p>Sie können die Speicherung von Cookies in den Einstellungen Ihres Browsers jederzeit deaktivieren. Bitte beachten Sie, dass die Funktionalität unserer Website dadurch eingeschränkt sein kann.</p>
+      </div>
+    </div>
+
+    <!-- 4. Rechte -->
+    <div class="section-block reveal" id="s4">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <div class="section-title">Rechte der betroffenen Person</div>
+        <div class="section-icon purple">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>Sie haben nach den gesetzlichen Bestimmungen folgende Rechte hinsichtlich Ihrer gespeicherten personenbezogenen Daten:</p>
+        <div class="rights-grid">
+          <div class="right-chip">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#1a3aff" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div>Auskunft <span>Art. 15 DSGVO</span></div>
+          </div>
+          <div class="right-chip">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#1a3aff" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div>Berichtigung <span>Art. 16 DSGVO</span></div>
+          </div>
+          <div class="right-chip">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#1a3aff" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div>Löschung <span>Art. 17 DSGVO</span></div>
+          </div>
+          <div class="right-chip">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#1a3aff" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div>Einschränkung <span>Art. 18 DSGVO</span></div>
+          </div>
+          <div class="right-chip">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#1a3aff" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div>Datenübertragbarkeit <span>Art. 20 DSGVO</span></div>
+          </div>
+          <div class="right-chip">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#1a3aff" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div>Widerspruch <span>Art. 21 DSGVO</span></div>
+          </div>
+        </div>
+        <div class="contact-box">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#1a3aff" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>Zur Ausübung Ihrer Rechte wenden Sie sich an: <a href="mailto:info@swiftlog-transport.de">info@swiftlog-transport.de</a></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Widerruf -->
+    <div class="section-block reveal" id="s5">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <div class="section-title">Widerruf und Widerspruchsrecht</div>
+        <div class="section-icon orange">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff5c1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.61"/></svg>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>Sie haben das Recht, eine erteilte Einwilligung zur Verarbeitung personenbezogener Daten jederzeit mit Wirkung für die Zukunft zu widerrufen. Die bis zum Zeitpunkt des Widerrufs erfolgte Verarbeitung bleibt hiervon unberührt.</p>
+        <p>Wenn Ihre Daten auf Grundlage von berechtigten Interessen (Art. 6 Abs. 1 lit. f DSGVO) verarbeitet werden, können Sie jederzeit Widerspruch gegen die Verarbeitung einlegen.</p>
+      </div>
+    </div>
+
+    <!-- 6. Änderungen -->
+    <div class="section-block reveal" id="s6">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <div class="section-title">Änderung der Datenschutzerklärung</div>
+        <div class="section-icon blue">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a3aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>Wir behalten uns vor, diese Datenschutzerklärung jederzeit im Rahmen der gesetzlichen Bestimmungen anzupassen. Bitte prüfen Sie sie regelmäßig, insbesondere bevor Sie personenbezogene Daten übermitteln.</p>
+        <div class="contact-box">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#1a3aff" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Fragen zum Datenschutz: <a href="mailto:info@swiftlog-transport.de">info@swiftlog-transport.de</a></span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end main -->
+</div><!-- end layout -->
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 SwiftLog UG (haftungsbeschränkt) · Alle Rechte vorbehalten ·
+    <a href="index.html">Startseite</a> ·
+    <a href="impressum.html">Impressum</a> ·
+    <a href="mailto:info@swiftlog-transport.de">info@swiftlog-transport.de</a>
+  </p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
